@@ -1,0 +1,28 @@
+[package]
+name = "adb_autoconnect"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+color-eyre = "0.6.5"
+gtk = "0.18.2"
+image = "0.25.9"
+mdns-sd = "0.17.1"
+notify-rust = "4.11.7"
+tokio = { version = "1.49.0", features = ["full"] }
+tracing = "0.1.44"
+tracing-error = "0.2.1"
+tracing-subscriber = { version = "0.3.22", features = [
+    "chrono",
+    "json",
+    "env-filter",
+    "local-time",
+    "serde",
+    "serde_json",
+    "time",
+] }
+tray-icon = "0.21.3"
+winit = "0.30.12"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-core-foundation = "0.3.2"
