@@ -7,11 +7,12 @@ use tracing::{debug, error, level_filters::LevelFilter};
 use tracing_error::ErrorLayer;
 use tracing_subscriber::{fmt::format::FmtSpan, layer::SubscriberExt, util::SubscriberInitExt};
 
-use crate::{mdns::init_mdns, tray::init_tray};
+use crate::{adb::AdbHost, mdns::run_mdns, tray::run_tray};
 
+mod adb;
+mod events;
 mod mdns;
 mod tray;
-mod events;
 
 fn main() -> Result<()> {
     color_eyre::install()?;
@@ -24,7 +25,7 @@ fn main() -> Result<()> {
         }
     });
 
-    init_tray()?;
+    run_tray()?;
     Ok(())
 }
 
@@ -32,7 +33,9 @@ fn main() -> Result<()> {
 async fn async_main() -> Result<()> {
     debug!("Async main started");
 
-    let _daemon = init_mdns().await?;
+    let adb_host = AdbHost::default();
+
+    let _daemon = run_mdns(adb_host).await?;
 
     pending::<()>().await;
     Ok(())

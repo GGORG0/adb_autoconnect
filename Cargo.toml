@@ -9,6 +9,8 @@ gtk = "0.18.2"
 image = "0.25.9"
 mdns-sd = "0.17.1"
 notify-rust = "4.11.7"
+regex = "1.12.2"
+thiserror = "2.0.17"
 tokio = { version = "1.49.0", features = ["full"] }
 tracing = "0.1.44"
 tracing-error = "0.2.1"

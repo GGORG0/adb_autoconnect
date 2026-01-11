@@ -98,7 +98,7 @@ impl ApplicationHandler<UserEvent> for App {
     }
 }
 
-pub fn init_tray() -> Result<()> {
+pub fn run_tray() -> Result<()> {
     let event_loop = EventLoop::<UserEvent>::with_user_event().build()?;
 
     event_loop.set_control_flow(ControlFlow::Wait);
