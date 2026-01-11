@@ -30,14 +30,18 @@ pub async fn init_mdns() -> Result<ServiceDaemon> {
                         error!(error=?e, "mDNS connection browsing channel closed unexpectedly");
                         std::process::exit(1);
                     });
-                    handle_event(MdnsEvent::Connect(event));
+                    handle_event(MdnsEvent::Connect(event)).await.unwrap_or_else(|e| {
+                        error!(error=?e, "Failed to handle mDNS connect event");
+                    });
                 }
                 event = pairing_receiver.recv_async() => {
                     let event = event.unwrap_or_else(|e| {
                         error!(error=?e, "mDNS pairing browsing channel closed unexpectedly");
                         std::process::exit(1);
                     });
-                    handle_event(MdnsEvent::Pairing(event)).await;
+                    handle_event(MdnsEvent::Pairing(event)).await.unwrap_or_else(|e| {
+                        error!(error=?e, "Failed to handle mDNS pairing event");
+                    });
                 }
             }
         }
